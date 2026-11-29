@@ -1,0 +1,87 @@
+#   Deadline Tracker Tugas Kuliah
+
+#   Menu:
+#   1. Lihat semua tugas
+#   2. Tambah tugas (individu / kelompok)
+#   3. Cari tugas 
+#   4. Tandai tugas selesai
+#   5. Bagi tugas ke anggota (khusus tugas kelompok)
+#   6. Hapus tugas
+
+# Class Task -> cetakan buat satu tugas kuliah
+class Task:
+
+    # __init__ dijalanin otomatis ketika object Task dibuat
+    def __init__(self, judul, matkul, deadline):
+        self.judul = judul              # nama tugas, contoh: "Laporan Praktikum"
+        self.matkul = matkul            # mata kuliah, contoh: "Algoritma"
+        self.deadline = deadline        # tanggal deadline, contoh: "2026-12-20"
+        self.__selesai = False          # private (encapsulation): tidak bisa diubah langsung dari luar class
+
+    # Method buat ngubah status tugas jadi selesai
+    def tandai_selesai(self):
+        self.__selesai = True
+
+    # Method buat mengecek apakah tugas sudah selesai (True / False)
+    def sudah_selesai(self):
+        return self.__selesai
+
+    # method buat mengecek jenis tugas
+    def jenis(self):
+        return "Individu"
+
+    # method buat nampilin informasi tugas 
+    def tampilkan(self):
+        if self.__selesai == True:
+            status = "Selesai"
+        else:
+            status = "Belum selesai"
+
+        print("   Judul       :", self.judul)
+        print("   Mata kuliah :", self.matkul)
+        print("   Deadline    :", self.deadline)
+        print("   Jenis       :", self.jenis())
+        print("   Status      :", status)
+
+
+# Class TugasKelompok = turunan dari class Task (inheritance)
+# TugasKelompok punya semua atribut dan method punya Task ditambah atribut anggota dan pembagian tugas.
+class TugasKelompok(Task):
+
+    def __init__(self, judul, matkul, deadline, anggota):
+        # super() buat manggil __init__ punya class Task (parent)
+        super().__init__(judul, matkul, deadline)
+        self.anggota = anggota          # list nama-nama anggota
+        self.pembagian = {}             # dictionary: nama anggota dan bagian tugasnya
+
+    # ganti method jenis() milik parent
+    def jenis(self):
+        return "Kelompok"
+
+    # buat ngasih bagian tugas ke satu anggota
+    def bagi_tugas(self, nama, bagian):
+        self.pembagian[nama] = bagian
+
+    # nampilin info tugas + anggota + pembagian tugas
+    def tampilkan(self):
+        super().tampilkan()             # nampilin info dari class Task
+
+        print("   Anggota     :", ", ".join(self.anggota))
+
+        if len(self.pembagian) == 0:
+            print("   Pembagian   : belum dibagi")
+        else:
+            print("   Pembagian   :")
+            for nama in self.anggota:
+                if nama in self.pembagian:
+                    print("      -", nama, ":", self.pembagian[nama])
+                else:
+                    print("      -", nama, ": (belum dapat bagian)")
+
+# bikin fungsi biar input ga boleh kosong
+def input_wajib(pesan):
+    while True:
+        teks = input(pesan).strip()
+        if teks != "":
+            return teks
+        print("   Input tidak boleh kosong, coba lagi.")
