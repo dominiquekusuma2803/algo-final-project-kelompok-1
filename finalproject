@@ -52,7 +52,7 @@ class TugasKelompok(Task):
         # super() buat manggil __init__ punya class Task (parent)
         super().__init__(judul, matkul, deadline)
         self.anggota = anggota          # list nama-nama anggota
-        self.pembagian = {}             # dictionary: nama anggota dan bagian tugasnya
+        self.pembagian = {}             # dictionary -> nama anggota dan bagian tugasnya
 
     # ganti method jenis() milik parent
     def jenis(self):
